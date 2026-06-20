@@ -12,6 +12,6 @@ export function updateSchedule(id, data) {
   return request.put(`/schedules/${id}`, data)
 }
 
-export function deleteSchedule(id) {
-  return request.delete(`/schedules/${id}`)
+export function deleteSchedule(id, reason) {
+  return request.delete(`/schedules/${id}`, { data: { reason } })
 }

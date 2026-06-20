@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.core.database import get_db
@@ -6,6 +6,10 @@ from app.models.models import CourseSchedule
 from app.schemas.schemas import CourseScheduleOut, CourseScheduleCreate, ScheduleChangeRequest
 from app.routers.auth import get_current_user, require_role
 from app.services.notification_service import send_schedule_change_notifications, send_schedule_cancel_notifications
+from pydantic import BaseModel
+
+class ScheduleCancelRequest(BaseModel):
+    reason: Optional[str] = None
 
 router = APIRouter()
 
@@ -42,11 +46,12 @@ def update_schedule(sid: int, data: ScheduleChangeRequest, db: Session = Depends
     return s
 
 @router.delete("/{sid}")
-def delete_schedule(sid: int, cancel_reason: Optional[str] = None, db: Session = Depends(get_db), _=require_role("admin", "manager")):
+def delete_schedule(sid: int, data: ScheduleCancelRequest = None, db: Session = Depends(get_db), _=require_role("admin", "manager")):
     s = db.query(CourseSchedule).filter(CourseSchedule.id == sid).first()
     if not s: raise HTTPException(status_code=404, detail="排课不存在")
     
-    send_schedule_cancel_notifications(db, sid, s, cancel_reason)
+    reason = data.reason if data else None
+    send_schedule_cancel_notifications(db, sid, s, reason)
     
     s.is_active = False; db.commit()
     return {"message": "排课已禁用"}

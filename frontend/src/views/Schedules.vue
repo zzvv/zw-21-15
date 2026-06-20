@@ -117,6 +117,18 @@
         <el-button @click="notificationDialogVisible = false">关闭</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="cancelDialogVisible" title="确认停课" width="420px">
+      <el-form :model="cancelForm" label-width="80px">
+        <el-form-item label="停课原因">
+          <el-input v-model="cancelReason" type="textarea" :rows="3" placeholder="请输入停课原因，通知将包含此信息" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="cancelDialogVisible = false">取消</el-button>
+        <el-button type="danger" @click="confirmCancel">确认停课</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -136,6 +148,9 @@ const classrooms = ref([])
 const filterWeekday = ref('')
 const dialogVisible = ref(false)
 const notificationDialogVisible = ref(false)
+const cancelDialogVisible = ref(false)
+const cancelReason = ref('')
+const cancelScheduleId = ref(null)
 const notificationList = ref([])
 const form = ref({})
 
@@ -176,9 +191,16 @@ async function submit() {
   await load()
 }
 
-async function remove(id) {
-  await ElMessageBox.confirm('确认禁用该排课？', '提示', { type: 'warning' })
-  await deleteSchedule(id)
+function remove(id) {
+  cancelScheduleId.value = id
+  cancelReason.value = ''
+  cancelDialogVisible.value = true
+}
+
+async function confirmCancel() {
+  if (!cancelScheduleId.value) return
+  await deleteSchedule(cancelScheduleId.value, cancelReason.value)
+  cancelDialogVisible.value = false
   await load()
 }
 
