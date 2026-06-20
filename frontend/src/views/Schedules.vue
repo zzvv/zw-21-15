@@ -102,6 +102,7 @@
         </el-table-column>
         <el-table-column prop="recipient_name" label="接收人" width="100" />
         <el-table-column prop="recipient_phone" label="手机号" width="130" />
+        <el-table-column prop="change_reason" label="变更原因" width="150" show-overflow-tooltip />
         <el-table-column prop="status" label="状态" width="90">
           <template #default="{ row }">
             <el-tag :type="statusTagType(row.status)" size="small">
