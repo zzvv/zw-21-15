@@ -17,6 +17,7 @@
         <el-menu-item index="/exams"><el-icon><Medal /></el-icon><span>考级管理</span></el-menu-item>
         <el-menu-item index="/instruments"><el-icon><Headset /></el-icon><span>乐器管理</span></el-menu-item>
         <el-menu-item index="/users" v-if="userStore.isAdmin"><el-icon><Setting /></el-icon><span>用户管理</span></el-menu-item>
+        <el-menu-item index="/notifications"><el-icon><Bell /></el-icon><span>通知管理</span></el-menu-item>
       </el-menu>
     </el-aside>
     <el-container>
@@ -54,6 +55,7 @@ const pageTitle = computed(() => {
     '/exams': '考级管理',
     '/instruments': '乐器管理',
     '/users': '用户管理',
+    '/notifications': '通知管理',
   }
   return map[route.path] || '琴行教务系统'
 })

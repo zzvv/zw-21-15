@@ -136,6 +136,17 @@ class CourseScheduleCreate(BaseModel):
     start_date: date
     end_date: Optional[date] = None
 
+class ScheduleChangeRequest(BaseModel):
+    course_id: int
+    classroom_id: int
+    teacher_id: int
+    weekday: int
+    start_time: str
+    end_time: str
+    start_date: date
+    end_date: Optional[date] = None
+    change_reason: Optional[str] = None
+
 class EnrollmentOut(BaseModel):
     id: int
     student_id: int
@@ -249,3 +260,24 @@ class DashboardOut(BaseModel):
     weekly_schedule: List[CourseScheduleOut]
     recent_lessons: List[LessonRecordOut]
     low_stock_instruments: List[InstrumentOut]
+
+class ScheduleNotificationOut(BaseModel):
+    id: int
+    schedule_id: int
+    notification_type: str
+    recipient_role: str
+    recipient_id: Optional[int] = None
+    recipient_name: str
+    recipient_phone: Optional[str] = None
+    original_time: str
+    new_time: str
+    change_reason: Optional[str] = None
+    content: str
+    status: str
+    send_attempts: int
+    last_send_time: Optional[datetime] = None
+    error_message: Optional[str] = None
+    created_at: datetime
+    schedule: Optional[CourseScheduleOut] = None
+    class Config:
+        from_attributes = True

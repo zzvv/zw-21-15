@@ -19,6 +19,7 @@ const routes = [
       { path: 'exams', component: () => import('../views/Exams.vue') },
       { path: 'instruments', component: () => import('../views/Instruments.vue') },
       { path: 'users', component: () => import('../views/Users.vue') },
+      { path: 'notifications', component: () => import('../views/Notifications.vue') },
     ]
   }
 ]

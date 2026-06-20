@@ -134,3 +134,23 @@ class Instrument(Base):
     price = Column(Numeric(10, 2), default=0)
     remark = Column(Text)
     created_at = Column(DateTime, default=datetime.now)
+
+class ScheduleNotification(Base):
+    __tablename__ = 'schedule_notifications'
+    id = Column(Integer, primary_key=True, index=True)
+    schedule_id = Column(Integer, ForeignKey('course_schedules.id'))
+    notification_type = Column(String(20), nullable=False)
+    recipient_role = Column(String(20), nullable=False)
+    recipient_id = Column(Integer)
+    recipient_name = Column(String(50))
+    recipient_phone = Column(String(20))
+    original_time = Column(String(100))
+    new_time = Column(String(100))
+    change_reason = Column(Text)
+    content = Column(Text)
+    status = Column(String(20), default='pending')
+    send_attempts = Column(Integer, default=0)
+    last_send_time = Column(DateTime)
+    error_message = Column(Text)
+    created_at = Column(DateTime, default=datetime.now)
+    schedule = relationship('CourseSchedule')
